@@ -1,0 +1,19 @@
+# Overrides for running behind a local tunnel or reverse proxy (cloudflared,
+# Caddy): the backend's plain-HTTP port is reachable from this machine only.
+services:
+  backend:
+    ports: !override ["127.0.0.1:4000:4000"]
+
+  # Adminer, a web page for browsing the database: http://127.0.0.1:8080
+  # Bound to this machine only; never route it through the tunnel or a proxy.
+  # Sign in with System MySQL, server mysql, user mzazi (or root) and the
+  # password from .env.production.
+  adminer:
+    image: adminer:5
+    restart: unless-stopped
+    environment:
+      ADMINER_DEFAULT_SERVER: mysql
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      mysql:
+        condition: service_healthy

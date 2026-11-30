@@ -37,6 +37,9 @@ const MapView = (() => {
     map = L.map('map', { scrollWheelZoom: false }).setView(NAIROBI, 12);
     L.tileLayer(TILES, {
       maxZoom: 18,
+      // The site sends no Referer by default (helmet), but OpenStreetMap's tile
+      // policy blocks requests without one. Send only our origin, nothing more.
+      referrerPolicy: 'strict-origin-when-cross-origin',
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
     areaLayer = L.layerGroup().addTo(map);

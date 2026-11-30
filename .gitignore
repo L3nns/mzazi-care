@@ -10,3 +10,5 @@ venv/
 .venv/
 *.log
 backend/uploads/
+.env.*
+!.env.example
